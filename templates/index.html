@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row" style="justify-content: space-between; align-items: end; margin-bottom: 12px;">
+  <h2 style="margin:0">Browse GIFs</h2>
+  <span class="pill">Add some sparkle ✨</span>
+</div>
+<div class="grid">
+  {% for g in gifs %}
+  <div class="card">
+    <img src="{{ g.url }}" alt="{{ g.name }}">
+    <div class="body">
+      <p class="name">{{ g.name }}</p>
+      <div class="row" style="justify-content: space-between;">
+        <span class="price">₹ {{ '%.2f'|format(g.price * 85) }} (₹) / ${{ '%.2f'|format(g.price) }}</span>
+        <button class="btn add-to-cart" data-id="{{ g.id }}">Add</button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
